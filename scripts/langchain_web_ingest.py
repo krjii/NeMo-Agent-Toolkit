@@ -114,18 +114,62 @@ if __name__ == "__main__":
     import argparse
     import asyncio
 
-    CUDA_URLS = [
+    """ CUDA_URLS = [
         "https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html",
         "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html",
         "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
         "https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html",
+    ] """
+
+    irs_forms = [
+        # General Individual Forms
+        "https://www.irs.gov/forms-pubs/about-form-1040",        # Form 1040
+        "https://www.irs.gov/forms-pubs/about-form-w-2",         # Form W-2
+        "https://www.irs.gov/forms-pubs/about-form-w-4",         # Form W-4
+        "https://www.irs.gov/forms-pubs/about-schedule-a-form-1040",  # Schedule A
+        "https://www.irs.gov/forms-pubs/about-schedule-b-form-1040",  # Schedule B
+        "https://www.irs.gov/forms-pubs/about-schedule-d-form-1040",  # Schedule D
+        "https://www.irs.gov/forms-pubs/about-schedule-e-form-1040",  # Schedule E
+        "https://www.irs.gov/forms-pubs/about-schedule-se-form-1040", # Schedule SE
+        "https://www.irs.gov/forms-pubs/about-form-1099",        # 1099 series overview
+
+        # Family & Dependent Forms
+        "https://www.irs.gov/forms-pubs/about-form-2441",        # Form 2441 (Child/Dependent Care)
+        "https://www.irs.gov/forms-pubs/about-form-8812",        # Form 8812 (Child Tax Credit)
+        "https://www.irs.gov/forms-pubs/about-form-8862",        # Form 8862 (EITC recertification)
+        "https://www.irs.gov/forms-pubs/about-form-8863",        # Form 8863 (Education Credits)
+        "https://www.irs.gov/forms-pubs/about-form-8962",        # Form 8962 (Premium Tax Credit)
+        "https://www.irs.gov/forms-pubs/about-form-1098-t",      # Form 1098-T (Tuition)
+        "https://www.irs.gov/forms-pubs/about-form-1098-e",      # Form 1098-E (Student Loan Interest)
+
+        # Sole Proprietorship / Self-Employed
+        "https://www.irs.gov/forms-pubs/about-schedule-c-form-1040",  # Schedule C
+        "https://www.irs.gov/forms-pubs/about-form-1040-es",     # Form 1040-ES (Estimated Tax)
+        "https://www.irs.gov/forms-pubs/about-form-1099-nec",    # Form 1099-NEC
+        "https://www.irs.gov/forms-pubs/about-form-1099-k",      # Form 1099-K
+        "https://www.irs.gov/forms-pubs/about-form-4562",        # Form 4562 (Depreciation)
+        "https://www.irs.gov/forms-pubs/about-form-8829",        # Form 8829 (Home Office)
+        "https://www.irs.gov/forms-pubs/about-form-8995",        # Form 8995 (QBI Deduction)
+        "https://www.irs.gov/forms-pubs/about-form-8995-a",      # Form 8995-A (Detailed QBI)
+
+        # Investor Forms
+        "https://www.irs.gov/forms-pubs/about-form-8949",        # Form 8949 (Sales of Capital Assets)
+        "https://www.irs.gov/forms-pubs/about-form-1099-div",    # Form 1099-DIV (Dividends)
+        "https://www.irs.gov/forms-pubs/about-form-1099-int",    # Form 1099-INT (Interest)
+        "https://www.irs.gov/forms-pubs/about-form-1099-b",      # Form 1099-B (Broker Transactions)
+        "https://www.irs.gov/forms-pubs/about-form-1099-r",      # Form 1099-R (Retirement Distributions)
+        "https://www.irs.gov/forms-pubs/about-form-8960",        # Form 8960 (Net Investment Income Tax)
+        "https://www.irs.gov/forms-pubs/about-form-6251"         # Form 6251 (AMT)
     ]
+
+
     CUDA_COLLECTION_NAME = "cuda_docs"
+    IRS_COLLECTION_NAME = "irs_forms"
     DEFAULT_URI = "http://localhost:19530"
 
     parser = argparse.ArgumentParser(formatter_class=argparse.ArgumentDefaultsHelpFormatter)
-    parser.add_argument("--urls", default=CUDA_URLS, action="append", help="Urls to scrape for RAG context")
-    parser.add_argument("--collection_name", "-n", default=CUDA_COLLECTION_NAME, help="Collection name for the data.")
+    parser.add_argument("--urls", default=irs_forms, action="append", help="Urls to scrape for RAG context")
+    parser.add_argument("--collection_name", "-n", default=IRS_COLLECTION_NAME, help="Collection name for the data.")
     parser.add_argument("--milvus_uri", "-u", default=DEFAULT_URI, help="Milvus host URI")
     parser.add_argument("--clean_cache", default=False, help="If true, deletes local files", action="store_true")
     args = parser.parse_args()
