@@ -129,9 +129,15 @@ class RedisEditor(MemoryEditor):
             raise
 
         # Create vector search query
+        # = (
+        #    Query(f"(@user_id:{{user_id}})=>[KNN {top_k} @embedding $vec AS score]").return_fields(
+        #        "conversation", "user_id", "tags", "metadata", "memory", "score").dialect(2)).paging(0, top_k)
+        escaped_user_id = (str(user_id).replace("\\", "\\\\").replace("|", r"\|").replace("{", r"\{").replace(
+            "}", r"\}").replace(" ", r"\ "))
         search_query = (
-            Query(f"(@user_id:{user_id})=>[KNN {top_k} @embedding $vec AS score]").sort_by("score").return_fields(
-                "conversation", "user_id", "tags", "metadata", "memory", "score").dialect(2))
+            Query(f"(@user_id:{{{escaped_user_id}}})=>[KNN {top_k} @embedding $vec AS score]").return_fields(
+                "conversation", "user_id", "tags", "metadata", "memory", "score").paging(0, top_k).dialect(2))
+
         logger.debug(f"Created search query: {search_query}")
         logger.debug(f"Query string: {search_query.query_string()}")
 
